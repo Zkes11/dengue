@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Evaluación de Dengue</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🦟 Sistema de Evaluación de Dengue</h1>
+            <p>Información y evaluación de riesgo</p>
+        </div>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="info">¿Qué es el Dengue?</button>
+        <button class="tab-btn" data-tab="prevencion">Prevención</button>
+        <button class="tab-btn" data-tab="evaluacion">Evaluación de Síntomas</button>
+    </nav>
+
+    <main class="container">
+        <!-- Sección: Información -->
+        <section id="info" class="tab-content active">
+            <h2>¿Qué es el Dengue?</h2>
+            <div class="info-card">
+                <h3>Definición</h3>
+                <p>El dengue es una enfermedad viral transmitida por mosquitos, principalmente por el <strong>Aedes aegypti</strong>. Es endémico en regiones tropicales y subtropicales del mundo.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Tipos de Dengue</h3>
+                <ul>
+                    <li><strong>Dengue clásico:</strong> Fiebre alta, dolor de cabeza, dolores musculares y articulares.</li>
+                    <li><strong>Dengue con signos de alarma:</strong> Dolor abdominal intenso, vómitos persistentes, sangrado de mucosas.</li>
+                    <li><strong>Dengue grave:</strong> Shock, hemorragias graves, compromiso de órganos.</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Síntomas Principales</h3>
+                <ul>
+                    <li>Fiebre alta súbita (39-40°C)</li>
+                    <li>Dolor de cabeza intenso</li>
+                    <li>Dolor retroocular (detrás de los ojos)</li>
+                    <li>Dolores musculares y articulares severos</li>
+                    <li>Náuseas y vómitos</li>
+                    <li>Erupción cutánea</li>
+                    <li>Fatiga extrema</li>
+                </ul>
+            </div>
+
+            <div class="info-card warning">
+                <h3>⚠️ Signos de Alarma</h3>
+                <ul>
+                    <li>Dolor abdominal intenso y continuo</li>
+                    <li>Vómitos persistentes</li>
+                    <li>Sangrado de encías, nariz o mucosas</li>
+                    <li>Vómito con sangre</li>
+                    <li>Somnolencia o irritabilidad</li>
+                    <li>Hipotensión</li>
+                    <li>Acumulación de líquidos</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sección: Prevención -->
+        <section id="prevencion" class="tab-content">
+            <h2>Prevención del Dengue</h2>
+            
+            <div class="info-card">
+                <h3>🏠 Control de Criaderos</h3>
+                <ul>
+                    <li>Eliminar agua estancada en recipientes</li>
+                    <li>Cambiar el agua de floreros cada 2-3 días</li>
+                    <li>Limpiar canaletas y desagües</li>
+                    <li>Tapar tanques y depósitos de agua</li>
+                    <li>Desechar llantas, botellas y objetos que acumulen agua</li>
+                    <li>Mantener piscinas cloradas y limpias</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🛡️ Protección Personal</h3>
+                <ul>
+                    <li>Usar repelente de mosquitos (con DEET, IR3535 o Icaridina)</li>
+                    <li>Vestir ropa de manga larga y colores claros</li>
+                    <li>Instalar mosquiteros en ventanas y puertas</li>
+                    <li>Usar toldillos al dormir</li>
+                    <li>Aplicar repelente cada 4-6 horas</li>
+                    <li>Evitar actividades al amanecer y atardecer (horarios de mayor actividad del mosquito)</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🏘️ Control Comunitario</h3>
+                <ul>
+                    <li>Participar en jornadas de fumigación</li>
+                    <li>Reportar criaderos de mosquitos</li>
+                    <li>Mantener patios y jardines limpios</li>
+                    <li>Educación y concientización vecinal</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sección: Evaluación -->
+        <section id="evaluacion" class="tab-content">
+            <h2>Evaluación de Síntomas y Riesgo</h2>
+            <p class="disclaimer">⚠️ <strong>Importante:</strong> Esta evaluación es solo orientativa. No reemplaza la consulta médica profesional. Si presenta síntomas, consulte inmediatamente a un médico.</p>
+
+            <form id="dengue-form">
+                <div class="form-section">
+                    <h3>Datos Personales</h3>
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo:</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edad">Edad:</label>
+                        <input type="number" id="edad" min="0" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sexo">Sexo:</label>
+                        <select id="sexo" required>
+                            <option value="">Seleccione...</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="femenino">Femenino</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Antecedentes</h3>
+                    <div class="form-group">
+                        <label>¿Ha tenido dengue anteriormente?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="dengue_previo" value="si" required> Sí</label>
+                            <label><input type="radio" name="dengue_previo" value="no"> No</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Algún familiar cercano ha tenido dengue recientemente?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="familiar_dengue" value="si" required> Sí</label>
+                            <label><input type="radio" name="familiar_dengue" value="no"> No</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Vive o ha visitado zona endémica de dengue en los últimos 15 días?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="zona_endemica" value="si" required> Sí</label>
+                            <label><input type="radio" name="zona_endemica" value="no"> No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Síntomas Actuales</h3>
+                    <div class="form-group">
+                        <label>¿Presenta fiebre actualmente?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="fiebre" value="si" required> Sí</label>
+                            <label><input type="radio" name="fiebre" value="no"> No</label>
+                        </div>
+                    </div>
+                    <div class="form-group" id="temp-group" style="display:none;">
+                        <label for="temperatura">Temperatura (°C):</label>
+                        <input type="number" id="temperatura" step="0.1" min="35" max="42">
+                    </div>
+                    <div class="form-group" id="dias-fiebre-group" style="display:none;">
+                        <label for="dias_fiebre">¿Cuántos días lleva con fiebre?</label>
+                        <input type="number" id="dias_fiebre" min="0" max="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta dolor de cabeza intenso?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="cefalea" value="si" required> Sí</label>
+                            <label><input type="radio" name="cefalea" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dolor detrás de los ojos (retroocular) - Intensidad (1-10):</label>
+                        <input type="range" id="dolor_ocular" min="0" max="10" value="0">
+                        <span id="dolor-ocular-value">0</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fotosensibilidad (sensibilidad a la luz) - Intensidad (1-10):</label>
+                        <input type="range" id="fotosensibilidad" min="0" max="10" value="0">
+                        <span id="fotosensibilidad-value">0</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta dolores musculares o articulares severos?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="mialgia" value="si" required> Sí</label>
+                            <label><input type="radio" name="mialgia" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta náuseas o vómitos?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="nauseas" value="si" required> Sí</label>
+                            <label><input type="radio" name="nauseas" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta erupción cutánea (sarpullido)?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="erupcion" value="si" required> Sí</label>
+                            <label><input type="radio" name="erupcion" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta fatiga o debilidad extrema?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="fatiga" value="si" required> Sí</label>
+                            <label><input type="radio" name="fatiga" value="no"> No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section warning-section">
+                    <h3>⚠️ Signos de Alarma</h3>
+                    <div class="form-group">
+                        <label>¿Ha presentado sangrado? (encías, nariz, heces, orina, vómito)</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="sangrado" value="si" required> Sí</label>
+                            <label><input type="radio" name="sangrado" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="tipo-sangrado-group" style="display:none;">
+                        <label>Tipo de sangrado:</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="tipo_sangrado" value="encias"> Encías</label>
+                            <label><input type="checkbox" name="tipo_sangrado" value="nasal"> Nasal</label>
+                            <label><input type="checkbox" name="tipo_sangrado" value="heces"> Heces oscuras</label>
+                            <label><input type="checkbox" name="tipo_sangrado" value="vomito"> Vómito con sangre</label>
+                            <label><input type="checkbox" name="tipo_sangrado" value="orina"> Orina con sangre</label>
+                            <label><input type="checkbox" name="tipo_sangrado" value="piel"> Moretones espontáneos</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta dolor abdominal intenso y continuo?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="dolor_abdominal" value="si" required> Sí</label>
+                            <label><input type="radio" name="dolor_abdominal" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta vómitos persistentes (más de 3 en una hora)?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="vomitos_persistentes" value="si" required> Sí</label>
+                            <label><input type="radio" name="vomitos_persistentes" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta mareos, somnolencia o irritabilidad extrema?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="alteracion_conciencia" value="si" required> Sí</label>
+                            <label><input type="radio" name="alteracion_conciencia" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta dificultad para respirar?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="dificultad_respiratoria" value="si" required> Sí</label>
+                            <label><input type="radio" name="dificultad_respiratoria" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta hinchazón o acumulación de líquidos (abdomen, piernas)?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="edema" value="si" required> Sí</label>
+                            <label><input type="radio" name="edema" value="no"> No</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Presenta extremidades frías o pálidas?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="shock" value="si" required> Sí</label>
+                            <label><input type="radio" name="shock" value="no"> No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Evaluar Síntomas</button>
+            </form>
+
+            <div id="resultado" class="resultado" style="display:none;"></div>
+        </section>
+    </main>
+
+    <footer>
+    <div class="container">
+        <p>© 2025 - Sistema de Evaluación de Dengue | Solo con fines educativos</p>
+        <p><strong>Recuerde:</strong> Ante cualquier síntoma, consulte a un profesional de la salud</p>
+        <p>
+            🔗 <a href="https://www.facebook.com/promocion.y.enfermedades.infecciosas?mibextid=wwXIfr&rdid=6ReW5zbQLgbwnsuR&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F14LCou9dRe8%2F%3Fmibextid%3DwwXIfr" 
+            target="_blank" 
+            rel="noopener noreferrer">
+            Página de Promoción y Enfermedades Infecciosas en Facebook
+            </a>
+        </p>
+    </div>
+</footer>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
